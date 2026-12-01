@@ -638,11 +638,12 @@ h1 span {
     display: grid;
     grid-template-columns: .75fr 1.25fr;
     gap: 30px;
-    padding: 25px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
+    padding: 24px;
+    border: 1px solid #e5edf8;
+    border-radius: 22px;
     background: white;
-    box-shadow: 0 12px 35px rgba(30, 58, 138, .06);
+    box-shadow: 0 15px 40px rgba(30, 58, 138, .07);
+    align-items: stretch;
 }
 
 .location-info {
@@ -675,27 +676,40 @@ h1 span {
     color: var(--muted);
     font-size: 15px;
     margin-bottom: 25px;
+    line-height: 1.8;
 }
 
 .location-info .button {
     text-align: center;
 }
 
+/* CONTENEDOR DEL MAPA */
+
 .location-map {
-    overflow: hidden;
-    border-radius: 14px;
-    min-height: 360px;
+    position: relative;
+    height: 390px;
+    overflow: auto;
+    border-radius: 18px;
+    border: 1px solid #dbe7f5;
+    background: #f1f5f9;
+    box-shadow:
+        inset 0 0 0 4px rgba(255,255,255,.6),
+        0 8px 24px rgba(30,58,138,.08);
+    padding: 5px;
 }
+
+/* MAPA GOOGLE */
 
 .location-map iframe {
     width: 100%;
     height: 100%;
-    min-height: 360px;
+    min-height: 380px;
     border: 0;
+    border-radius: 14px;
     display: block;
 }
 
-/* RESPONSIVE UBICACIÓN */
+/* RESPONSIVE */
 
 @media (max-width: 650px) {
 
@@ -703,6 +717,7 @@ h1 span {
         grid-template-columns: 1fr;
         padding: 15px;
         gap: 20px;
+        border-radius: 18px;
     }
 
     .location-info {
@@ -710,10 +725,13 @@ h1 span {
     }
 
     .location-map {
-        min-height: 300px;
+        height: 320px;
+        border-radius: 14px;
+        padding: 4px;
     }
 
     .location-map iframe {
-        min-height: 300px;
+        min-height: 310px;
+        border-radius: 11px;
     }
 }
